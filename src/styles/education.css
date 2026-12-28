@@ -1,0 +1,520 @@
+/* ==========================================================================
+   Education & certifications — degree card + credential grid
+   ========================================================================== */
+
+.education {
+  background: var(--paper-deep);
+  border-block: 1px solid var(--line);
+}
+
+.edu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+/* Degree card ------------------------------------------------------------- */
+
+.edu-card {
+  position: relative;
+  padding: clamp(24px, 3.2vw, 40px);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.edu-card::after {
+  content: '';
+  position: absolute;
+  top: -110px;
+  right: -90px;
+  width: 270px;
+  height: 270px;
+  pointer-events: none;
+  background: var(--blush);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.edu-card__top,
+.edu-card__body {
+  position: relative;
+  z-index: 1;
+}
+
+.edu-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.edu-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.edu-card__label svg {
+  color: var(--rose);
+}
+
+.edu-card__pill {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  color: var(--rose-deep);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--blush);
+  border-radius: 999px;
+}
+
+.edu-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: 22px;
+}
+
+.edu-card__main {
+  min-width: 0;
+}
+
+.edu-card__kicker {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.edu-card__degree {
+  max-width: 560px;
+  margin-top: 8px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.edu-card__degree em {
+  color: var(--rose);
+  font-weight: 400;
+}
+
+.edu-card__school {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.edu-card__school svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--rose);
+}
+
+.edu-card__focus {
+  max-width: 560px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.stack-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.edu-card__focus ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.edu-card__focus li {
+  padding: 5px 12px;
+  color: var(--ink-soft);
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.edu-card__stats {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.edu-stat {
+  min-width: 0;
+  padding: 14px 18px 13px;
+  border-top: 1px solid var(--line);
+}
+
+.edu-stat:first-child {
+  border-top: 0;
+}
+
+.edu-stat small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.edu-stat strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.edu-stat--main strong {
+  color: var(--rose);
+  font-size: 2.1rem;
+}
+
+.edu-stat strong span {
+  margin-left: 3px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+}
+
+.edu-stat em {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+/* Certifications ---------------------------------------------------------- */
+
+.certs {
+  min-width: 0;
+  padding: clamp(22px, 2.6vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.certs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.certs__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.certs__label svg {
+  color: var(--rose);
+}
+
+.certs__count {
+  flex: 0 0 auto;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.certs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cert-card {
+  --cert-tint: var(--blush);
+  --cert-ink: var(--rose-deep);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  opacity: 0;
+  animation: certIn 0.55s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 100ms);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease);
+}
+
+.cert-card--amber {
+  --cert-tint: var(--peach);
+  --cert-ink: #8a5624;
+}
+
+.cert-card--blue {
+  --cert-tint: var(--lilac);
+  --cert-ink: var(--plum);
+}
+
+.cert-card--cyan {
+  --cert-tint: var(--sage);
+  --cert-ink: #2f5a4a;
+}
+
+.cert-card:hover {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: 0 16px 28px -24px rgba(37, 26, 38, 0.4);
+  transform: translateY(-3px);
+}
+
+@keyframes certIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cert-card__icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--cert-ink);
+  background: var(--cert-tint);
+  border-radius: 12px;
+}
+
+.cert-card__icon .tech-icon-aws {
+  width: 28px;
+  height: auto;
+}
+
+.cert-card__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cert-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.cert-card__issuer {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cert-card__date {
+  flex: 0 0 auto;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.cert-card h3 {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.cert-card__skills {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.certs__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+}
+
+.certs__note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--rose);
+}
+
+.certs__note strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1060px) {
+  .certs__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .edu-card__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .edu-card__stats {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+
+  .edu-stat {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 16px 18px 15px;
+  }
+
+  .edu-stat:first-child {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .edu-card,
+  .certs {
+    padding: 22px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .edu-card::after {
+    top: -140px;
+    right: -130px;
+  }
+
+  .edu-card__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edu-stat {
+    padding: 13px 15px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .edu-stat:first-child {
+    border-top: 0;
+  }
+
+  .edu-stat--main strong {
+    font-size: 1.85rem;
+  }
+
+  .certs__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .cert-card {
+    padding: 13px 14px;
+  }
+
+  .cert-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .cert-card__icon .tech-icon-aws {
+    width: 25px;
+  }
+
+  .cert-card h3 {
+    font-size: 0.86rem;
+  }
+}

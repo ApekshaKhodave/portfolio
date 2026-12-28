@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apeksha Khodave — Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 11mm 13mm 10mm;
+      }
+
+      :root {
+        --ink: #14161f;
+        --body: #2c3040;
+        --muted: #5d6275;
+        --line: #d8dbe5;
+        --accent: #3d3a8c;
+        --accent-soft: #eef0fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        color: var(--body);
+        font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+        font-size: 9.4pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Header ---------------------------------------------------------------- */
+
+      .name {
+        margin: 0;
+        color: var(--ink);
+        font-size: 25pt;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .role {
+        margin: 4px 0 0;
+        color: var(--accent);
+        font-size: 10pt;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .contact {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 8.6pt;
+        line-height: 1.5;
+      }
+
+      .contact a {
+        color: var(--body);
+      }
+
+      .contact .sep {
+        margin: 0 5px;
+        color: #a3a8ba;
+      }
+
+      .summary {
+        margin: 9px 0 0;
+        padding: 7px 10px;
+        color: var(--body);
+        font-size: 9pt;
+        line-height: 1.45;
+        background: var(--accent-soft);
+        border-left: 2.5px solid var(--accent);
+        border-radius: 0 3px 3px 0;
+      }
+
+      /* Sections -------------------------------------------------------------- */
+
+      section {
+        margin-top: 8px;
+      }
+
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 5px;
+        color: var(--ink);
+        font-size: 9.6pt;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h2::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .entry {
+        margin-top: 6px;
+      }
+
+      .entry:first-of-type {
+        margin-top: 0;
+      }
+
+      .entry__title {
+        margin: 0;
+        color: var(--ink);
+        font-size: 9.8pt;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .entry__title .org {
+        color: var(--body);
+        font-weight: 400;
+      }
+
+      .entry__title .dot {
+        margin: 0 4px;
+        color: #9aa0b4;
+        font-weight: 400;
+      }
+
+      .entry__meta {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: 8.6pt;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .entry__sub {
+        margin: 1px 0 0;
+        color: var(--muted);
+        font-size: 8.7pt;
+      }
+
+      .entry__links {
+        margin: 1px 0 0;
+        color: var(--accent);
+        font-size: 8.3pt;
+        line-height: 1.45;
+      }
+
+      .entry__links .sep {
+        margin: 0 4px;
+        color: #9aa0b4;
+      }
+
+      ul {
+        margin: 3px 0 0;
+        padding: 0 0 0 13px;
+        list-style: none;
+      }
+
+      li {
+        position: relative;
+        margin-top: 2px;
+        padding-left: 0;
+        line-height: 1.42;
+      }
+
+      li::before {
+        content: '';
+        position: absolute;
+        top: 0.55em;
+        left: -10px;
+        width: 3px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+
+      .stack {
+        color: var(--muted);
+        font-size: 8.5pt;
+        font-weight: 700;
+      }
+
+      .stack span {
+        font-weight: 400;
+      }
+
+      /* Education ------------------------------------------------------------- */
+
+      .edu {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .edu__degree {
+        margin: 0;
+        color: var(--ink);
+        font-size: 10pt;
+        font-weight: 700;
+      }
+
+      .edu__school {
+        margin: 1px 0 0;
+        color: var(--body);
+        font-size: 9.2pt;
+      }
+
+      .edu__side {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: 8.8pt;
+        line-height: 1.5;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .edu__side strong {
+        color: var(--ink);
+      }
+
+      /* Skills ---------------------------------------------------------------- */
+
+      .skills {
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 2px 10px;
+        margin: 0;
+      }
+
+      .skills dt {
+        color: var(--ink);
+        font-size: 8.9pt;
+        font-weight: 700;
+      }
+
+      .skills dd {
+        margin: 0;
+        font-size: 9pt;
+      }
+
+      /* Certifications -------------------------------------------------------- */
+
+      .certs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 5px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .certs li {
+        margin: 0;
+        padding: 1.5px 7px;
+        color: var(--ink);
+        font-size: 7.7pt;
+        font-weight: 700;
+        line-height: 1.4;
+        background: #f5f6fb;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+      }
+
+      .certs li::before {
+        display: none;
+      }
+
+      .certs li span {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      @media screen {
+        body {
+          width: 210mm;
+          min-height: 297mm;
+          margin: 14px auto;
+          padding: 11mm 13mm 10mm;
+          background: #fff;
+          box-shadow: 0 10px 40px rgba(15, 18, 35, 0.18);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="name">Apeksha Khodave</h1>
+      <p class="role">Aspiring AI Engineer · B.Tech Artificial Intelligence &amp; Data Science Student</p>
+      <p class="contact">
+        <a href="mailto:apekshakhodave1106@email.com">apekshakhodave1106@email.com</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/ApekshaKhodave">github.com/ApekshaKhodave</a>
+        <span class="sep">|</span>
+        <a href="https://www.linkedin.com/in/apeksha-khodave-9644b32b9/"
+          >linkedin.com/in/apeksha-khodave-9644b32b9</a
+        >
+      </p>
+      <p class="summary">
+        Third-year B.Tech Artificial Intelligence &amp; Data Science student at Government College of
+        Engineering, Kolhapur (CGPA 7.81), building practical AI systems across applied machine learning,
+        generative AI and multi-agent architectures. Google Student Ambassador and AWS Student Builder
+        Group Leader.
+      </p>
+    </header>
+
+    <section aria-labelledby="edu-heading">
+      <h2 id="edu-heading">Education</h2>
+      <div class="edu">
+        <div>
+          <p class="edu__degree">B.Tech in Artificial Intelligence &amp; Data Science</p>
+          <p class="edu__school">Government College of Engineering, Kolhapur</p>
+        </div>
+        <div class="edu__side">
+          <div>Expected graduation <strong>2028</strong></div>
+          <div>CGPA <strong>7.81 / 10</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="exp-heading">
+      <h2 id="exp-heading">Experience &amp; Leadership</h2>
+
+      <article class="entry">
+        <div class="row">
+          <h3 class="entry__title">Google Student Ambassador <span class="dot">·</span> <span class="org">Google · Student Ambassador Program</span></h3>
+          <span class="entry__meta">May 2026 – Present</span>
+        </div>
+        <ul>
+          <li>
+            Engage with Google’s generative AI ecosystem and the student developer community as a Google
+            Student Ambassador.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="row">
+          <h3 class="entry__title">AWS Student Builder Group Leader <span class="dot">·</span> <span class="org">AWS Student Builder Group</span></h3>
+          <span class="entry__meta">2026 – Present</span>
+        </div>
+        <ul>
+          <li>
+            Lead the AWS Student Builder Group, helping shape a campus community where students learn
+            cloud, build together and share what they ship.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="row">
+          <h3 class="entry__title">
+            GSSoC 2026 Contributor <span class="dot">·</span>
+            <span class="org">GirlScript Summer of Code — AI/Agents &amp; Open Source</span>
+          </h3>
+          <span class="entry__meta">May 2026 – Present</span>
+        </div>
+        <ul>
+          <li>
+            Contribute to open-source software with a focus on AI, agents and collaborative development.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="proj-heading">
+      <h2 id="proj-heading">Projects</h2>
+
+      <article class="entry">
+        <h3 class="entry__title">NEXUS AI <span class="dot">·</span> <span class="org">Offline, local-first multi-agent system</span></h3>
+        <p class="entry__links">
+          <a href="https://github.com/ApekshaKhodave/NEXUS-AI">GitHub: github.com/ApekshaKhodave/NEXUS-AI</a>
+        </p>
+        <ul>
+          <li>
+            Built a local-first multi-agent AI system powered by Qwen with an AI supervisor, specialist
+            agents and intelligent task routing that keeps a human in control.
+          </li>
+          <li>
+            Implemented code generation, approval-based execution and coordinated multi-file editing so
+            development tasks move from intent to reviewed code.
+          </li>
+        </ul>
+        <div class="stack">Stack: <span>Qwen, Multi-agent orchestration, Local LLMs, Code generation</span></div>
+      </article>
+
+      <article class="entry">
+        <h3 class="entry__title">PrepWise AI <span class="dot">·</span> <span class="org">AI-powered placement preparation platform</span></h3>
+        <p class="entry__links">
+          <a href="https://prepwise-ai-gilt.vercel.app">Live: prepwise-ai-gilt.vercel.app</a>
+          <span class="sep">·</span>
+          <a href="https://github.com/ApekshaKhodave/PrepWise-AI">GitHub: github.com/ApekshaKhodave/PrepWise-AI</a>
+        </p>
+        <ul>
+          <li>
+            Built resume analysis with ATS reports, coding practice and personalized interview preparation
+            in a single placement-readiness dashboard.
+          </li>
+        </ul>
+        <div class="stack">Stack: <span>JavaScript, HTML/CSS, Node.js, Express, MongoDB, Chart.js</span></div>
+      </article>
+
+      <article class="entry">
+        <h3 class="entry__title">
+          AI Financial News Impact Predictor <span class="dot">·</span> <span class="org">Real-time news intelligence dashboard</span>
+        </h3>
+        <p class="entry__links">
+          <a href="https://ai-financial-news-impact-predictor.streamlit.app"
+            >Live: ai-financial-news-impact-predictor.streamlit.app</a
+          >
+          <span class="sep">·</span>
+          <a href="https://github.com/ApekshaKhodave/ai-financial-news-impact-predictor"
+            >GitHub: github.com/ApekshaKhodave/ai-financial-news-impact-predictor</a
+          >
+        </p>
+        <ul>
+          <li>
+            Developed a real-time financial news analysis app combining NLP sentiment detection, sector
+            classification and Gemini-powered analysis to predict likely market impact.
+          </li>
+        </ul>
+        <div class="stack">Stack: <span>Python, Streamlit, Plotly, Pandas, NumPy, NLTK, Google Gemini, NewsAPI</span></div>
+      </article>
+
+      <article class="entry">
+        <h3 class="entry__title">Truthguard AI <span class="dot">·</span> <span class="org">Fake news detection &amp; source credibility</span></h3>
+        <ul>
+          <li>
+            Built an NLP-based fake news detection system that pairs claim analysis with source credibility
+            signals to make media literacy more practical.
+          </li>
+        </ul>
+        <div class="stack">Stack: <span>NLP, Fake-news detection, Source credibility analysis</span></div>
+      </article>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>Python, C++, Java, JavaScript, SQL</dd>
+        <dt>AI &amp; Generative AI</dt>
+        <dd>Machine Learning, Generative AI, AI Agents, Google Gemini</dd>
+        <dt>Cloud &amp; Backend</dt>
+        <dd>AWS, FastAPI, MongoDB</dd>
+        <dt>Data &amp; Tools</dt>
+        <dd>Streamlit, Pandas, NumPy, Plotly, Git</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cert-heading">
+      <h2 id="cert-heading">Certifications</h2>
+      <ul class="certs">
+        <li><span>AWS</span> AWS SBG Leader Badge</li>
+        <li><span>Udacity</span> Future AWS AI Programmer</li>
+        <li><span>Udacity</span> AWS AI Practitioner Challenge</li>
+        <li><span>Google</span> Basics of Google Cloud Compute Skill Badge</li>
+        <li><span>AWS</span> AWS Cloud Club Core Team</li>
+        <li><span>AWS</span> Gen AI seminar</li>
+        <li><span>AWS</span> Cloud Computing and AWS</li>
+        <li><span>Udacity</span> AWS Scholars Program Project Badge: Analyze Data using AI with PartyRock</li>
+        <li><span>GirlScript Foundation</span> GSSoC 2026 – Certificate of Participation</li>
+      </ul>
+    </section>
+  </body>
+</html>

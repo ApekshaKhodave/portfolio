@@ -1,0 +1,338 @@
+/* ==========================================================================
+   About — story, academic snapshot, focus areas
+   ========================================================================== */
+
+.about {
+  background: var(--paper);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-bottom: clamp(36px, 4.6vw, 56px);
+}
+
+.about__story {
+  min-width: 0;
+}
+
+.about__lead {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+}
+
+.about__story > p:not(.about__lead) {
+  max-width: 620px;
+  margin-top: 20px;
+  color: var(--body);
+  font-size: 0.99rem;
+  line-height: 1.8;
+}
+
+.about__story strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about__exploring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.about__exploring-label {
+  color: var(--rose);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about__exploring ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.about__exploring li {
+  padding: 5px 12px;
+  color: var(--ink-soft);
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* CGPA card --------------------------------------------------------------- */
+
+.cgpa-card {
+  padding: 26px 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.cgpa-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cgpa-card__score {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.cgpa-card__number {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 6.2vw, 5.2rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cgpa-card__outof {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+  color: var(--rose);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cgpa-card__outof small {
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.cgpa-card__meter {
+  height: 6px;
+  margin-top: 22px;
+  overflow: hidden;
+  background: var(--blush);
+  border-radius: 999px;
+}
+
+.cgpa-card__meter span {
+  display: block;
+  height: 100%;
+  background: var(--rose);
+  border-radius: inherit;
+  transition: width 1.5s var(--ease);
+}
+
+.cgpa-card__details {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.cgpa-card__details > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cgpa-card__details dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cgpa-card__details dd {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.cgpa-card__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.cgpa-card__note span {
+  color: var(--rose);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Focus cards ------------------------------------------------------------- */
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.focus-card {
+  --tint: var(--blush);
+  --tint-ink: var(--rose-deep);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.45s var(--ease),
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--ease);
+}
+
+.focus-card--blue {
+  --tint: var(--lilac);
+  --tint-ink: var(--plum);
+}
+
+.focus-card--cyan {
+  --tint: var(--sage);
+  --tint-ink: #2f5a4a;
+}
+
+.focus-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-4px);
+}
+
+.focus-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.focus-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: var(--tint-ink);
+  background: var(--tint);
+  border-radius: 14px;
+}
+
+.focus-card__index {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.focus-card h3 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.focus-card p {
+  margin-top: 10px;
+  color: var(--body);
+  font-size: 0.9rem;
+  line-height: 1.72;
+}
+
+.focus-card__meta {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--rose);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .about__story {
+    max-width: 720px;
+  }
+
+  .cgpa-card {
+    width: 100%;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 800px) {
+  .focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .focus-card {
+    padding: 22px 22px 20px;
+  }
+
+  .focus-card__top {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__story > p:not(.about__lead) {
+    font-size: 0.94rem;
+    line-height: 1.76;
+  }
+
+  .cgpa-card {
+    padding: 20px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .cgpa-card__details > div {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+}
