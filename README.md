@@ -41,9 +41,10 @@ static file server — with no extra configuration.
 - **Build command:** `npm run build` (type-checks, then builds)
 - **Publish directory:** `dist`
 
-The site is hosted on **Vercel** as the `apeksha-khodave` project, with `vercel.json` pinning the
-framework preset, build command and output directory. Pushing to `main` on GitHub triggers a
-production deployment. To deploy manually from this folder:
+The site is hosted on **Vercel** at https://apeksha-khodave.vercel.app/ as the `apeksha-khodave` project,
+with `vercel.json` pinning the framework preset, build command and output directory. The Vercel project
+is connected to this GitHub repository, so every push to `main` triggers a production deployment. To
+deploy manually from this folder:
 
 ```bash
 vercel --prod
